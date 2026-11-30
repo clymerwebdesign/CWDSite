@@ -33,25 +33,37 @@
 .step p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--light); }
 
 
+.delivery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 8px 32px;
+  align-items: baseline;
+  margin-top: clamp(40px, 5cqw, 72px);
+  padding-top: 28px;
+  border-top: 1px solid var(--body);
+}
+.delivery .step-when { grid-column: 1 / -1; }
+.delivery-value { font-family: var(--display); font-size: clamp(40px, 5cqw, 72px); line-height: 0.95; text-transform: uppercase; }
+.delivery p { margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: var(--light); }
+
 /* ---------- What you get ---------- */
 .included { padding: var(--section-y) var(--gutter); }
 .included .section-head { margin-bottom: 32px; }
 .inc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .inc-list li {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 16px;
   align-items: baseline;
   padding: 24px 12px;
   border-bottom: 1px solid var(--ink);
 }
-.inc-num { font-family: var(--mono); font-size: 13px; color: var(--dim); }
 .inc-name { font-family: var(--display); font-size: clamp(26px, 2.8cqw, 40px); line-height: 1; text-transform: uppercase; }
 .inc-desc { font-size: 16px; line-height: 1.55; color: var(--body); }
 
 @media (max-width: 720px) {
+  .delivery { grid-template-columns: minmax(0, 1fr); }
   .step, .step:first-child, .step:last-child { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--body); }
   .step:last-child { border-bottom: 0; }
-  .inc-list li { grid-template-columns: 32px minmax(0, 1fr); padding: 20px 4px; }
-  .inc-desc { grid-column: 2; }
+  .inc-list li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 4px; }
 }
