@@ -14,13 +14,14 @@
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: calc((100cqw - 2 * var(--gutter)) / 4.4);
+  /* fill the width, but never so tall that "Websites for" drops below the fold */
+  font-size: min(calc((100cqw - 2 * var(--gutter)) / 4.75), calc((100svh - 330px) / 1.8));
   line-height: 0.9;
   letter-spacing: -0.005em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.hero-name span { display: block; width: max-content; }
+.hero-name > span { display: block; width: max-content; }
 .hero-foot {
   display: flex;
   justify-content: space-between;
@@ -100,8 +101,8 @@
 @media (max-width: 720px) {
   .about-body { grid-column: auto; }
   .hero { min-height: calc(100svh - 120px); }
-  .hero-name { font-size: calc((100cqw - 2 * var(--gutter)) / 3.05); white-space: normal; }
-  .hero-name span { width: auto; }
+  .hero-name { font-size: calc((100cqw - 2 * var(--gutter)) / 3.4); white-space: normal; }
+  .hero-name > span { width: auto; }
   .hero-down { width: 52px; height: 52px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
 }
