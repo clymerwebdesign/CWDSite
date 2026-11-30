@@ -14,7 +14,7 @@
   font-family: var(--display);
   font-weight: 400;
   font-size: clamp(64px, 12cqw, 184px);
-  line-height: 0.86;
+  line-height: 1;
   text-transform: uppercase;
 }
 .c-lede {

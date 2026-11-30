@@ -1,6 +1,6 @@
 /* ============================================================
    Clymer Web Design — Quote Builder
-   Two flow styles (guided / chat) over one shared data model.
+   Guided, step-by-step estimate.
    ============================================================ */
 (function () {
   'use strict';
@@ -25,7 +25,6 @@
       key: 'projectType', type: 'single',
       q: 'What are you looking for?',
       sub: "Let's figure out the right starting point for you.",
-      chatQ: "Hey! Quick question: are you starting fresh or replacing something existing?",
       options: [
         { v: 'new',     label: 'Brand new site',     icon: 'plus'    },
         { v: 'replace', label: 'Replace an old site', icon: 'refresh' }
@@ -35,7 +34,6 @@
       key: 'pages', type: 'single',
       q: 'How many pages do you think you need?',
       sub: "A rough guess is totally fine. We'll dial it in together.",
-      chatQ: "Got it! Roughly how many pages are we talking?",
       options: [
         { v: 's', label: '1–3 pages',  icon: 'pages' },
         { v: 'm', label: '4–6 pages',  icon: 'pages' },
@@ -47,7 +45,6 @@
       key: 'extras', type: 'multi',
       q: "Anything else you'd like included?",
       sub: "Optional add-ons — skip anything you don't need.",
-      chatQ: "Almost there! Any of these extras sound useful?",
       options: [
         { v: 'form',    label: 'Contact form',       icon: 'mail'  },
         { v: 'gallery', label: 'Photo gallery',      icon: 'image' },
@@ -62,7 +59,6 @@
 
   /* ---------- state ---------- */
   var state = {
-    mode: 'guided',
     step: 0,
     answers: { projectType: null, pages: null, extras: [] }
   };
@@ -83,8 +79,6 @@
   /* ---------- DOM refs ---------- */
   var stage = document.getElementById('q-stage');
   var progress = document.getElementById('q-progress-fill');
-  var switchPill = document.getElementById('q-switch-pill');
-  var switchBtns = document.querySelectorAll('.q-switch button');
 
   function setProgress(frac) { progress.style.width = Math.max(0, Math.min(1, frac)) * 100 + '%'; }
 
@@ -165,136 +159,6 @@
       } else {
         if (slide) slide.classList.add('out');
         setTimeout(showResult, 300);
-      }
-    }
-  };
-
-  /* ========================================================
-     CHAT MODE
-     ======================================================== */
-  var chat = {
-    scrollEl: null, started: false,
-    render: function () {
-      stage.querySelector('#q-card').innerHTML =
-        '<div class="c-window">' +
-          '<div class="c-head">' +
-            '<div class="c-head-ava"><img src="assets/cwd-icon-white.png" alt="CWD"></div>' +
-            '<div class="c-head-info">' +
-              '<div class="c-head-name">Greyson · Clymer Web Design</div>' +
-              '<div class="c-head-status">Online now</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="c-scroll" id="c-scroll"></div>' +
-          '<div class="c-tray" id="c-tray"></div>' +
-        '</div>';
-      chat.scrollEl = document.getElementById('c-scroll');
-      setProgress((state.step + 0.2) / STEPS.length);
-      if (!chat.started) {
-        chat.started = true;
-        chat.botSay("Hey there! Let's build you a quick estimate. Should only take a minute.", function () {
-          chat.askStep();
-        });
-      } else {
-        chat.replay();
-        chat.askStep();
-      }
-    },
-    replay: function () {
-      for (var i = 0; i < state.step; i++) {
-        var s = STEPS[i];
-        chat.appendBot(s.chatQ, true);
-        var a = state.answers[s.key];
-        var txt = s.type === 'single'
-          ? labelFor(s, a)
-          : (a.length ? a.map(function (v) { return labelFor(s, v); }).join(', ') : 'Nothing extra for now');
-        if (txt) chat.appendUser(txt, true);
-      }
-    },
-    botSay: function (text, cb) {
-      chat.showTyping();
-      setTimeout(function () {
-        chat.hideTyping();
-        chat.appendBot(text);
-        if (cb) setTimeout(cb, 350);
-      }, 750);
-    },
-    appendBot: function (text, instant) {
-      var row = document.createElement('div');
-      row.className = 'c-row bot';
-      if (instant) row.style.animation = 'none';
-      row.innerHTML = '<div class="c-ava"><img src="assets/cwd-icon-white.png" alt=""></div><div class="c-bubble">' + text + '</div>';
-      chat.scrollEl.appendChild(row); chat.toBottom();
-    },
-    appendUser: function (text, instant) {
-      var row = document.createElement('div');
-      row.className = 'c-row user';
-      if (instant) row.style.animation = 'none';
-      row.innerHTML = '<div class="c-bubble">' + text + '</div>';
-      chat.scrollEl.appendChild(row); chat.toBottom();
-    },
-    showTyping: function () {
-      var t = document.createElement('div');
-      t.className = 'c-row bot'; t.id = 'c-typing-row';
-      t.innerHTML = '<div class="c-ava"><img src="assets/cwd-icon-white.png" alt=""></div><div class="c-bubble c-typing"><span></span><span></span><span></span></div>';
-      chat.scrollEl.appendChild(t); chat.toBottom();
-    },
-    hideTyping: function () { var t = document.getElementById('c-typing-row'); if (t) t.remove(); },
-    toBottom: function () { requestAnimationFrame(function () { chat.scrollEl.scrollTop = chat.scrollEl.scrollHeight; }); },
-    askStep: function () {
-      var s = STEPS[state.step];
-      chat.botSay(s.chatQ, function () { chat.renderChips(); });
-    },
-    renderChips: function () {
-      var s = STEPS[state.step];
-      var sel = state.answers[s.key];
-      var tray = document.getElementById('c-tray');
-      var chips = s.options.map(function (o) {
-        var isSel = s.type === 'multi' && sel.indexOf(o.v) > -1;
-        return '<button class="c-chip ' + (isSel ? 'selected' : '') + '" data-v="' + o.v + '">' + o.label + '</button>';
-      }).join('');
-      var sendBtn = s.type === 'multi'
-        ? '<button class="c-chip send" id="c-send">' + (sel.length ? 'Send ' + sel.length + ' →' : 'Skip →') + '</button>'
-        : '';
-      tray.innerHTML =
-        (s.type === 'multi' ? '<p class="c-tray-hint">Tap all that apply, then send</p>' : '<p class="c-tray-hint">Tap to choose</p>') +
-        '<div class="c-chips">' + chips + sendBtn + '</div>';
-      tray.querySelectorAll('.c-chip[data-v]').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var v = chip.getAttribute('data-v');
-          if (s.type === 'single') {
-            state.answers[s.key] = v;
-            chat.appendUser(labelFor(s, v));
-            tray.innerHTML = '';
-            chat.next(true);
-          } else {
-            var arr = state.answers[s.key];
-            var i = arr.indexOf(v);
-            if (i > -1) arr.splice(i, 1); else arr.push(v);
-            chat.renderChips();
-          }
-        });
-      });
-      var send = document.getElementById('c-send');
-      if (send) send.addEventListener('click', function () {
-        var arr = state.answers[s.key];
-        var txt = arr.length ? arr.map(function (v) { return labelFor(s, v); }).join(', ') : "Nothing extra for now";
-        chat.appendUser(txt);
-        tray.innerHTML = '';
-        chat.next(true);
-      });
-    },
-    next: function (withAck) {
-      setProgress((state.step + 0.9) / STEPS.length);
-      var acks = ['Perfect.', 'Nice!', 'Got it.', 'Love it.', 'Great choice!'];
-      if (state.step < STEPS.length - 1) {
-        state.step++;
-        if (withAck) {
-          chat.botSay(acks[Math.floor(Math.random() * acks.length)], function () { chat.askStep(); });
-        } else { chat.askStep(); }
-      } else {
-        chat.botSay("Awesome, that's everything I need. Crunching your estimate…", function () {
-          setTimeout(showResult, 600);
-        });
       }
     }
   };
@@ -381,43 +245,20 @@
   function restart() {
     state.step = 0;
     state.answers = { projectType: null, pages: null, extras: [] };
-    chat.started = false;
     mount();
   }
 
   /* ========================================================
-     MODE SWITCH + MOUNT
+     MOUNT
      ======================================================== */
-  function positionPill() {
-    var active = document.querySelector('.q-switch button.active');
-    if (!active) return;
-    switchPill.style.left = active.offsetLeft + 'px';
-    switchPill.style.width = active.offsetWidth + 'px';
-  }
-
   function mount() {
     if (!stage.querySelector('#q-card')) {
       var card = document.createElement('div');
       card.id = 'q-card'; card.className = 'q-card-wrap';
       stage.appendChild(card);
     }
-    if (state.mode === 'guided') guided.render();
-    else chat.render();
+    guided.render();
   }
 
-  switchBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (btn.dataset.mode === state.mode) return;
-      switchBtns.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      positionPill();
-      state.mode = btn.dataset.mode;
-      chat.started = false;
-      mount();
-    });
-  });
-
-  window.addEventListener('resize', positionPill);
-  positionPill();
   mount();
 })();

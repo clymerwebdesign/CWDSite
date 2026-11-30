@@ -1,0 +1,43 @@
+/* ============================================================
+   Work page — Clymer Web Design
+   ============================================================ */
+.w-hero { padding: clamp(32px, 5cqw, 80px) var(--gutter) clamp(40px, 5cqw, 80px); display: flex; flex-direction: column; gap: 24px; }
+.w-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(80px, 16cqw, 240px); line-height: 0.86; text-transform: uppercase; }
+.w-lede { margin: 0; max-width: 520px; font-size: 18px; line-height: 1.5; color: var(--body); }
+
+.projects { padding: 0 var(--gutter) var(--section-y); }
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(24px, 4cqw, 64px);
+  align-items: center;
+  padding: clamp(32px, 4cqw, 56px) 0;
+  border-top: 1px solid var(--ink);
+}
+.project-shot { display: block; }
+.project-info { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.project-name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 4.6cqw, 72px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.project-desc { margin: 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: var(--body); }
+.project-type { color: var(--accent); }
+.project-link { margin-top: 8px; }
+.project-next {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: clamp(32px, 4cqw, 56px);
+  border-top: 1px solid var(--ink);
+}
+.project-next .project-name { color: var(--dim); }
+.project-next .project-name:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .project { grid-template-columns: minmax(0, 1fr); }
+}

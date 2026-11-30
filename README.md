@@ -6,18 +6,20 @@ Static marketing site for Clymer Web Design (Wilmington, NC). Plain HTML, CSS an
 
 | File | What it is |
 | --- | --- |
-| `index.html` + `landing.css` + `landing.js` | Homepage: hero typewriter, marquee, about, selected work, process, contact |
+| `index.html` + `landing.css` + `landing.js` | Homepage: hero typewriter, about + stats, work preview, contact |
+| `work.html` + `work.css` | Full project list with screenshots (`assets/work/`) |
+| `process.html` + `process.css` | How it works: four steps and what's included |
 | `contact.html` + `contact.css` | Contact details, message form (FormSubmit), FAQ |
-| `quote.html` + `quote.css` + `quote.js` | Quote builder with guided and chat flows; sends requests through FormSubmit |
+| `quote.html` + `quote.css` + `quote.js` | Guided-step quote builder; sends requests through FormSubmit |
 | `styles.css` | Shared tokens, header, footer, buttons and form fields |
-| `site.js` | Live Wilmington clock in the header |
 
 ## Design system
 
 - Colors: paper `#ECEAE4`, ink `#0E0E0E`, accent `#E8481C`, plus `--stone`, `--body`, `--dim`, `--light`, `--panel` in `styles.css`.
 - Type: Anton (display, uppercase), Inter (body), JetBrains Mono (labels), all from Google Fonts.
 - Each page wraps its content in `.page`, an inline-size container, so display type scales with `cqw` units.
-- The CWD badge (`assets/cwd-icon-navy.png`) is shown in ink using `filter: brightness(0)`; the white logo is used on dark panels.
+- Header logo is `assets/cwd-mark-ink.png`: just the CWD letters in ink on a transparent background (`cwd-mark-paper.png` is the light version for dark backgrounds).
+- Project screenshots in `assets/work/` are 1440×900 captures of each site's homepage, shown in a browser frame at 16:10 so the whole first screen is visible.
 
 ## Local preview
 

@@ -36,9 +36,4 @@
   }
   setTimeout(step, 600);
 
-  /* pause the marquee when the tab is hidden */
-  var track = document.querySelector('.marquee-track');
-  document.addEventListener('visibilitychange', function () {
-    if (track) track.style.animationPlayState = document.hidden ? 'paused' : 'running';
-  });
 })();

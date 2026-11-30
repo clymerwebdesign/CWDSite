@@ -101,17 +101,8 @@ a:hover { color: var(--accent); }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.site-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-.site-logo { display: inline-flex; align-items: center; }
-/* the navy CWD badge, shifted to ink (white lettering stays white) */
-.site-logo img { height: 28px; width: auto; filter: grayscale(1) contrast(1.6); }
-.site-loc { display: inline-flex; align-items: center; gap: 8px; }
-.site-loc::before {
-  content: "";
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
+.site-logo { display: inline-flex; align-items: center; text-decoration: none; }
+.site-logo img { height: 30px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 24px; }
 .site-nav .navlinks { display: flex; gap: 24px; }
 .site-nav .navlinks a { text-decoration: none; }
@@ -152,9 +143,48 @@ a:hover { color: var(--accent); }
   font-family: var(--display);
   font-weight: 400;
   font-size: clamp(64px, 11cqw, 168px);
-  line-height: 0.86;
+  line-height: 0.92;
   text-transform: uppercase;
 }
+
+/* ---------- Browser frame for site screenshots ---------- */
+.frame {
+  display: block;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.frame-bar { display: flex; gap: 6px; padding: 9px 12px; background: var(--ink); }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--body); }
+.frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; transition: transform .5s ease; }
+a:hover .frame img { transform: scale(1.015); }
+
+/* ---------- "Let's talk" block (home + process) ---------- */
+.contact {
+  border-top: 1px solid var(--ink);
+  padding: clamp(56px, 7cqw, 112px) var(--gutter) 0;
+}
+.contact-big {
+  display: block;
+  margin-top: 24px;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 20.5cqw;
+  line-height: 0.84;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+  padding: 28px 0;
+  border-top: 1px solid var(--ink);
+}
+.contact-item { display: flex; flex-direction: column; gap: 6px; }
+.contact-item a { font-size: 18px; font-weight: 500; }
 
 /* ---------- Form fields (contact + quote) ---------- */
 .field { display: flex; flex-direction: column; gap: 8px; }
@@ -184,7 +214,8 @@ a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 720px) {
-  .navlinks, .site-coords { display: none !important; }
+  .site-nav { gap: 16px; }
+  .site-nav .navlinks { gap: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
