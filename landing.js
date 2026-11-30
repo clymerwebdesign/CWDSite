@@ -1,65 +1,44 @@
+/* Hero typewriter: "Websites for <business type>" */
 (function () {
   'use strict';
+  var el = document.getElementById('typed');
+  if (!el) return;
 
-  /* ---- Nav: top (navy) → scrolled (frosted) ---- */
-  var nav = document.getElementById('nav');
-  var hero = document.querySelector('.hero');
-  function navState() {
-    var threshold = (hero ? hero.offsetHeight : window.innerHeight) - 90;
-    nav.setAttribute('data-state', window.scrollY > threshold ? 'scrolled' : 'top');
+  var words = ['restaurants', 'barbershops', 'churches', 'food trucks', 'contractors',
+               'coffee shops', 'salons', 'photographers', 'non-profits', 'your business'];
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) { el.textContent = words[0]; return; }
+
+  var wi = 0, ci = 0, deleting = false;
+  el.textContent = '';
+
+  function step() {
+    var word = words[wi];
+    var delay;
+    if (!deleting && ci < word.length) {
+      ci++;
+      delay = 60 + Math.random() * 60;
+    } else if (!deleting) {
+      deleting = true;
+      delay = 1600;
+    } else if (ci > 0) {
+      ci--;
+      delay = 35;
+    } else {
+      deleting = false;
+      wi = (wi + 1) % words.length;
+      delay = 300;
+    }
+    el.textContent = word.slice(0, ci);
+    setTimeout(step, delay);
   }
-  navState();
-  window.addEventListener('scroll', navState, { passive: true });
-  window.addEventListener('resize', navState);
+  setTimeout(step, 600);
 
-  /* ---- Scroll reveal ---- */
-  var reveals = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* ---- 3D tilt toward cursor (lightweight) ---- */
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (fine && !reduce) {
-    document.querySelectorAll('[data-tilt]').forEach(function (card) {
-      var rect = null, raf = null, tx = 0, ty = 0, lift = 0;
-      function onMove(e) {
-        rect = rect || card.getBoundingClientRect();
-        var px = (e.clientX - rect.left) / rect.width - 0.5;
-        var py = (e.clientY - rect.top) / rect.height - 0.5;
-        tx = (-py * 7).toFixed(2);
-        ty = (px * 9).toFixed(2);
-        lift = -6;
-        schedule();
-      }
-      function schedule() {
-        if (raf) return;
-        raf = requestAnimationFrame(function () {
-          raf = null;
-          card.style.transform = 'perspective(900px) rotateX(' + tx + 'deg) rotateY(' + ty + 'deg) translateY(' + lift + 'px)';
-        });
-      }
-      card.addEventListener('mouseenter', function () { rect = card.getBoundingClientRect(); card.style.transition = 'transform .12s ease, box-shadow .3s ease'; });
-      card.addEventListener('mousemove', onMove);
-      card.addEventListener('mouseleave', function () {
-        rect = null;
-        card.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease';
-        card.style.transform = '';
-      });
-    });
-  }
-
-  /* ---- Pause tickers when tab hidden (perf) ---- */
+  /* pause the marquee when the tab is hidden */
+  var track = document.querySelector('.marquee-track');
   document.addEventListener('visibilitychange', function () {
-    var tracks = document.querySelectorAll('.ticker-track');
-    tracks.forEach(function (t) { t.style.animationPlayState = document.hidden ? 'paused' : 'running'; });
+    if (track) track.style.animationPlayState = document.hidden ? 'paused' : 'running';
   });
 })();

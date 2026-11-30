@@ -120,7 +120,7 @@
           '<div class="g-actions">' +
             '<button class="g-back" ' + (state.step === 0 ? 'hidden' : '') + '>&larr; Back</button>' +
             (multi
-              ? '<button class="btn btn-navy g-continue">Continue <span class="arrow">→</span></button>'
+              ? '<button class="btn btn-ink g-continue">Continue <span class="arrow">→</span></button>'
               : '<span></span>') +
           '</div>' +
         '</div></div>';
@@ -191,7 +191,7 @@
       setProgress((state.step + 0.2) / STEPS.length);
       if (!chat.started) {
         chat.started = true;
-        chat.botSay("Hey there! 👋 Let's build you a quick estimate. Should only take a minute.", function () {
+        chat.botSay("Hey there! Let's build you a quick estimate. Should only take a minute.", function () {
           chat.askStep();
         });
       } else {
@@ -292,7 +292,7 @@
           chat.botSay(acks[Math.floor(Math.random() * acks.length)], function () { chat.askStep(); });
         } else { chat.askStep(); }
       } else {
-        chat.botSay("Awesome, that's everything I need. Crunching your estimate… ✨", function () {
+        chat.botSay("Awesome, that's everything I need. Crunching your estimate…", function () {
           setTimeout(showResult, 600);
         });
       }
@@ -328,10 +328,10 @@
           '<input type="hidden" name="estimate" value="' + money(e.lo) + '+">' +
           '<p class="r-form-title">Lock in your quote</p>' +
           '<p class="r-form-sub">No commitment. Just starts the conversation.</p>' +
-          '<div class="r-field"><label>Your name</label><input class="r-input" name="name" required placeholder="Jordan Smith"></div>' +
-          '<div class="r-field"><label>Phone or email</label><input class="r-input" name="contact" required placeholder="you@example.com"></div>' +
-          '<div class="r-field"><label>Anything you\'d like to add <span style="text-transform:none;font-weight:600;color:var(--muted)">(optional)</span></label><textarea class="r-textarea" name="message" placeholder="Tell me a bit about your business or any ideas you have…"></textarea></div>' +
-          '<button type="submit" class="btn btn-navy r-submit">Send my quote request <span class="arrow">→</span></button>' +
+          '<div class="field"><label for="q-name">Your name</label><input class="input" id="q-name" name="name" autocomplete="name" required placeholder="Jordan Smith"></div>' +
+          '<div class="field"><label for="q-contact">Phone or email</label><input class="input" id="q-contact" name="contact" required placeholder="you@example.com"></div>' +
+          '<div class="field"><label for="q-msg">Anything you\'d like to add <span class="r-optional">(optional)</span></label><textarea class="textarea" id="q-msg" name="message" placeholder="Tell me a bit about your business or any ideas you have…"></textarea></div>' +
+          '<button type="submit" class="btn btn-ink r-submit">Send my quote request <span class="arrow">→</span></button>' +
           '<button type="button" class="r-restart" id="q-restart">↺ Start over</button>' +
         '</form>' +
       '</div>';
@@ -372,7 +372,7 @@
         '<div class="r-thanks-ico">' + svg('check') + '</div>' +
         '<h2>Thanks, ' + first + '!</h2>' +
         '<p>Your quote request is on its way. I\'ll personally review it and get back to you within one business day.</p>' +
-        '<a href="index.html" class="btn btn-navy" style="padding:14px 26px">Back to home</a>' +
+        '<a href="index.html" class="btn btn-ink">Back to home</a>' +
         '<button type="button" class="r-restart" id="q-restart2">Build another quote</button>' +
       '</div>';
     document.getElementById('q-restart2').addEventListener('click', restart);

@@ -6,47 +6,41 @@
 <title>Get a Quote — Clymer Web Design</title>
 <meta name="description" content="Build a free, no-commitment website estimate in under two minutes." />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="quote.css" />
 </head>
-<body class="quote-body">
-
-<div class="q-bg" aria-hidden="true">
-  <span class="q-orb q-orb-1"></span>
-  <span class="q-orb q-orb-2"></span>
-  <span class="q-orb q-orb-3"></span>
-</div>
-
+<body>
 <div class="q-progress" aria-hidden="true"><div class="q-progress-fill" id="q-progress-fill"></div></div>
 
-<nav class="nav nav-interior" data-state="scrolled" id="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo-link" aria-label="Clymer Web Design home">
-      <span class="nav-icon-wrap">
-        <img src="assets/cwd-icon-white.png" alt="" class="nav-icon is-white" />
-        <img src="assets/cwd-icon-navy.png" alt="" class="nav-icon is-navy" style="opacity:1;position:relative" />
-      </span>
-      <span class="nav-wordmark" style="color:var(--navy)">Clymer Web Design</span>
+<div class="page" id="top">
+
+<header class="site-header">
+  <div class="site-meta">
+    <a href="index.html" class="site-logo" aria-label="Clymer Web Design home">
+      <img src="assets/cwd-icon-navy.png" alt="" width="367" height="217" />
     </a>
-    <div class="nav-links">
-      <a href="index.html#about" class="nav-link nav-hideable">About</a>
-      <a href="index.html#work" class="nav-link nav-hideable">Work</a>
-      <a href="contact.html" class="nav-link nav-hideable">Contact</a>
-      <a href="index.html" class="btn btn-ghost nav-cta">Home</a>
-    </div>
-    <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <span class="site-loc">Wilmington, NC</span>
+    <span data-clock></span>
+    <span class="site-coords">34.2104° N, 77.8868° W</span>
   </div>
-</nav>
-<div class="nav-mobile-overlay" id="nav-mobile-overlay" aria-hidden="true">
-  <a href="index.html#about" class="nav-mobile-link">About</a>
-  <a href="index.html#work" class="nav-mobile-link">Work</a>
-  <a href="contact.html" class="nav-mobile-link">Contact</a>
-  <a href="index.html" class="btn btn-white nav-mobile-cta">Home <span class="arrow">→</span></a>
-</div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="navlinks">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#about">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a class="btn btn-line" href="index.html">Home</a>
+  </nav>
+</header>
 
 <main class="q-stage" id="q-stage">
+  <div class="q-intro">
+    <span class="mono">Free quote / ~2 minutes / No commitment</span>
+    <h1 class="q-title">Get a quote<span class="accent">.</span></h1>
+  </div>
   <div class="q-switch" role="tablist" aria-label="Quote flow style">
     <span class="q-switch-label">Try it as</span>
     <span class="q-switch-pill" id="q-switch-pill"></span>
@@ -55,12 +49,14 @@
   </div>
 </main>
 
-<script src="nav.js"></script>
+<footer class="site-footer">
+  <span>© 2026 Clymer Web Design</span>
+  <span>Wilmington, North Carolina</span>
+  <a href="contact.html">Rather just talk? Contact →</a>
+</footer>
+
+</div>
+<script src="site.js"></script>
 <script src="quote.js"></script>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-<script type="text/babel" src="tweaks-app.jsx"></script>
 </body>
 </html>

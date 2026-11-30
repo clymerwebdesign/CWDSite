@@ -4,240 +4,201 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Clymer Web Design — Websites for local business</title>
-<meta name="description" content="Real websites. Real prices. Local web design by Greyson Clymer — fast, affordable sites for restaurants, shops, trades and more." />
+<meta name="description" content="Greyson Clymer designs and builds websites for local businesses in Wilmington, NC. One person, start to finish, live in about a week." />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="landing.css" />
 </head>
 <body>
+<div class="page" id="top">
 
-<!-- ===================== NAV ===================== -->
-<nav class="nav" data-state="top" id="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo-link" aria-label="Clymer Web Design home">
-      <span class="nav-icon-wrap">
-        <img src="assets/cwd-icon-white.png" alt="" class="nav-icon is-white" />
-        <img src="assets/cwd-icon-navy.png" alt="" class="nav-icon is-navy" />
-      </span>
-      <span class="nav-wordmark">Clymer Web Design</span>
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <div class="site-meta">
+    <a href="index.html" class="site-logo" aria-label="Clymer Web Design home">
+      <img src="assets/cwd-icon-navy.png" alt="" width="367" height="217" />
     </a>
-    <div class="nav-links">
-      <a href="#about" class="nav-link nav-hideable">About</a>
-      <a href="#work" class="nav-link nav-hideable">Work</a>
-      <a href="contact.html" class="nav-link nav-hideable">Contact</a>
-      <a href="quote.html" class="btn btn-navy nav-cta">Get a Quote</a>
+    <span class="site-loc">Wilmington, NC</span>
+    <span data-clock></span>
+    <span class="site-coords">34.2104° N, 77.8868° W</span>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="contact.html">Contact</a>
     </div>
-    <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<div class="nav-mobile-overlay" id="nav-mobile-overlay" aria-hidden="true">
-  <a href="#about" class="nav-mobile-link">About</a>
-  <a href="#work" class="nav-mobile-link">Work</a>
-  <a href="contact.html" class="nav-mobile-link">Contact</a>
-  <a href="quote.html" class="btn btn-white nav-mobile-cta">Get a Quote <span class="arrow">→</span></a>
-</div>
-
-<!-- ===================== HERO ===================== -->
-<header class="hero" data-screen-label="Hero">
-  <div class="hero-bg" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
-    <span class="orb orb-c"></span>
-    <span class="hero-grid"></span>
-  </div>
-
-  <div class="hero-top">
-    <p class="hero-eyebrow">Affordable · Fast · Local</p>
-    <h1 class="hero-headline">Websites for:</h1>
-  </div>
-
-  <!-- Ticker centerpiece -->
-  <div class="tickers" aria-hidden="true">
-    <div class="ticker-row">
-      <div class="ticker-track track-left">
-        <span class="tag" style="--c:#F0413E">Restaurants</span><span class="sep"></span>
-        <span class="tag" style="--c:#F59E0B">Coffee shops</span><span class="sep"></span>
-        <span class="tag" style="--c:#1E6BFF">Barbershops</span><span class="sep"></span>
-        <span class="tag" style="--c:#15A86F">Mechanics</span><span class="sep"></span>
-        <span class="tag" style="--c:#8B5CF6">Churches</span><span class="sep"></span>
-        <span class="tag" style="--c:#FF7A1A">Food trucks</span><span class="sep"></span>
-        <span class="tag" style="--c:#38BDF8">Photographers</span><span class="sep"></span>
-        <!-- duplicate for seamless loop -->
-        <span class="tag" style="--c:#F0413E">Restaurants</span><span class="sep"></span>
-        <span class="tag" style="--c:#F59E0B">Coffee shops</span><span class="sep"></span>
-        <span class="tag" style="--c:#1E6BFF">Barbershops</span><span class="sep"></span>
-        <span class="tag" style="--c:#15A86F">Mechanics</span><span class="sep"></span>
-        <span class="tag" style="--c:#8B5CF6">Churches</span><span class="sep"></span>
-        <span class="tag" style="--c:#FF7A1A">Food trucks</span><span class="sep"></span>
-        <span class="tag" style="--c:#38BDF8">Photographers</span><span class="sep"></span>
-      </div>
-    </div>
-    <div class="ticker-row">
-      <div class="ticker-track track-right">
-        <span class="tag" style="--c:#FF2E93">Salons</span><span class="sep"></span>
-        <span class="tag" style="--c:#6FCF3F">Gyms</span><span class="sep"></span>
-        <span class="tag" style="--c:#4F46E5">Law firms</span><span class="sep"></span>
-        <span class="tag" style="--c:#14B8A6">Non-profits</span><span class="sep"></span>
-        <span class="tag" style="--c:#E8590C">Contractors</span><span class="sep"></span>
-        <span class="tag" style="--c:#EAA800">Local shops</span><span class="sep"></span>
-        <span class="tag" style="--c:#A855F7">Tutors</span><span class="sep"></span>
-        <!-- duplicate for seamless loop -->
-        <span class="tag" style="--c:#FF2E93">Salons</span><span class="sep"></span>
-        <span class="tag" style="--c:#6FCF3F">Gyms</span><span class="sep"></span>
-        <span class="tag" style="--c:#4F46E5">Law firms</span><span class="sep"></span>
-        <span class="tag" style="--c:#14B8A6">Non-profits</span><span class="sep"></span>
-        <span class="tag" style="--c:#E8590C">Contractors</span><span class="sep"></span>
-        <span class="tag" style="--c:#EAA800">Local shops</span><span class="sep"></span>
-        <span class="tag" style="--c:#A855F7">Tutors</span><span class="sep"></span>
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-cta">
-    <a href="quote.html" class="btn btn-white hero-cta-btn">Get a free quote <span class="arrow">→</span></a>
-    <p class="hero-note">Free estimate in under 2 minutes — no commitment.</p>
-  </div>
-
+    <a class="btn btn-ink" href="quote.html">Start a project</a>
+  </nav>
 </header>
 
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <h1 class="hero-name">Greyson Clymer</h1>
+  <div class="hero-foot">
+    <p class="hero-typed">Websites for<br /><span id="typed">restaurants</span><span class="cursor" aria-hidden="true">▍</span></p>
+    <div class="hero-pitch">
+      <p>I design and build websites for the businesses down the street. One person, start to finish, live in about a week.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="quote.html">Get a free quote <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#work">See the work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Restaurants <b>✱</b> Barbershops <b>✱</b> Churches <b>✱</b> Food trucks <b>✱</b> Contractors <b>✱</b> Coffee shops <b>✱</b> Salons <b>✱</b> Gyms <b>✱</b> Non-profits <b>✱</b> Photographers <b>✱</b></span>
+    <span>Restaurants <b>✱</b> Barbershops <b>✱</b> Churches <b>✱</b> Food trucks <b>✱</b> Contractors <b>✱</b> Coffee shops <b>✱</b> Salons <b>✱</b> Gyms <b>✱</b> Non-profits <b>✱</b> Photographers <b>✱</b></span>
+  </div>
+</div>
+
 <!-- ===================== ABOUT ===================== -->
-<section class="section" id="about">
-  <div class="about-wrap">
-    <p class="eyebrow" data-reveal>About</p>
-    <h2 class="about-title" data-reveal data-reveal-delay="1">Real websites.<br />Real prices.</h2>
-    <p class="about-body" data-reveal data-reveal-delay="2">
-      Here at Clymer Web Design, we build clean, fast websites for local businesses right here in
-      the Wilmington community. No agency markup, no months-long timelines, no jargon. Just a real
-      person who designs the site, writes the code, and gets you online in about a week.
-    </p>
-    <div class="stat-row" data-reveal data-reveal-delay="3">
-      <span class="stat-badge">&lt; 1 Week Turnaround</span>
-      <span class="stat-badge">$250+ Starting Price</span>
-      <span class="stat-badge">Custom Domains</span>
+<section class="about" id="about">
+  <div class="mono about-label">
+    <span>(01) About</span>
+    <span class="dim">Designer + developer</span>
+  </div>
+  <div class="about-body">
+    <p class="about-statement">Hi, I'm Greyson. I sketch, design and code every site myself. No agency layers, no templates, no jargon. Just a site that looks like your business and works on every phone.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value">~1 Week</span><span class="stat-label">From first call to launch</span></div>
+      <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Hand-coded, no page builders</span></div>
+      <div class="stat"><span class="stat-value">Local</span><span class="stat-label">Based in Wilmington, meet in person</span></div>
     </div>
   </div>
 </section>
 
 <!-- ===================== WORK ===================== -->
-<section class="section section-surface" id="work">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow" data-reveal>Work</p>
-      <h2 class="section-title" data-reveal data-reveal-delay="1">Recent projects</h2>
+<section class="work" id="work">
+  <div class="section-head">
+    <h2 class="section-title">Selected<br />Work</h2>
+    <span class="mono">(02) Index / 03 projects</span>
+  </div>
+
+  <div class="shots">
+    <a class="shot" href="https://jthhonorsociety.org" target="_blank" rel="noopener">
+      <img src="https://res.cloudinary.com/dpbqkc2yj/image/upload/v1781141516/Screenshot_2026-06-10_at_8.27.00_PM_dllcgi.png" alt="JTH NHS Chapter website homepage" loading="lazy" />
+      <span class="shot-num mono">01</span>
+    </a>
+    <a class="shot" href="https://prestononwheels.com" target="_blank" rel="noopener">
+      <img src="https://res.cloudinary.com/dpbqkc2yj/image/upload/v1781141516/Screenshot_2026-06-10_at_8.27.12_PM_ksqzp8.png" alt="Preston on Wheels website homepage" loading="lazy" />
+      <span class="shot-num mono">02</span>
+    </a>
+    <a class="shot" href="https://hoggardbetaclub.org" target="_blank" rel="noopener">
+      <img src="https://res.cloudinary.com/dpbqkc2yj/image/upload/v1781141514/Screenshot_2026-06-10_at_8.26.42_PM_bcdh1d.png" alt="Hoggard Beta Club website homepage" loading="lazy" />
+      <span class="shot-num mono">03</span>
+    </a>
+  </div>
+
+  <div class="index">
+    <a class="index-row" href="https://prestononwheels.com" target="_blank" rel="noopener">
+      <span class="index-num">01</span>
+      <span class="index-name">Preston on Wheels</span>
+      <span class="index-meta">Local business · Booking-ready site</span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="index-row" href="https://jthhonorsociety.org" target="_blank" rel="noopener">
+      <span class="index-num">02</span>
+      <span class="index-name">JTH NHS Chapter</span>
+      <span class="index-meta">Organization · Events + member hub</span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="index-row" href="https://hoggardbetaclub.org" target="_blank" rel="noopener">
+      <span class="index-num">03</span>
+      <span class="index-name">Hoggard Beta Club</span>
+      <span class="index-meta">Organization · Service + sign-ups</span>
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="index-row index-next">
+      <span class="index-num">04</span>
+      <a class="index-name" href="quote.html">Your business here <span class="accent">→</span></a>
     </div>
-
-    <div class="port-grid">
-      <a class="port-card glass" href="https://jthhonorsociety.org" target="_blank" rel="noopener" data-reveal data-tilt>
-        <div class="port-shot">
-          <img src="https://res.cloudinary.com/dpbqkc2yj/image/upload/v1781141516/Screenshot_2026-06-10_at_8.27.00_PM_dllcgi.png" alt="NHS chapter website" />
-          <div class="port-hover"><span class="port-visit">Visit site <span class="arrow">↗</span></span></div>
-        </div>
-        <div class="port-meta">
-          <h3>NHS Chapter Website</h3>
-          <p>School organization</p>
-        </div>
-      </a>
-
-      <a class="port-card glass" href="https://prestononwheels.com" target="_blank" rel="noopener" data-reveal data-reveal-delay="1" data-tilt>
-        <div class="port-shot">
-          <img src="https://res.cloudinary.com/dpbqkc2yj/image/upload/v1781141516/Screenshot_2026-06-10_at_8.27.12_PM_ksqzp8.png" alt="Preston on Wheels" />
-          <div class="port-hover"><span class="port-visit">Visit site <span class="arrow">↗</span></span></div>
-        </div>
-        <div class="port-meta">
-          <h3>Preston on Wheels</h3>
-          <p>Local business</p>
-        </div>
-      </a>
-
-      <a class="port-card glass" href="https://hoggardbetaclub.org" target="_blank" rel="noopener" data-reveal data-reveal-delay="2" data-tilt>
-        <div class="port-shot">
-          <img src="https://res.cloudinary.com/dpbqkc2yj/image/upload/v1781141514/Screenshot_2026-06-10_at_8.26.42_PM_bcdh1d.png" alt="Beta Club website" />
-          <div class="port-hover"><span class="port-visit">Visit site <span class="arrow">↗</span></span></div>
-        </div>
-        <div class="port-meta">
-          <h3>Beta Club Website</h3>
-          <p>School organization</p>
-        </div>
-      </a>
-    </div>
-    <p class="port-more" data-reveal>More coming soon — could be yours.</p>
   </div>
 </section>
 
-<!-- ===================== PRICING ===================== -->
-<section class="section pricing" id="pricing">
-  <div class="pricing-bg" aria-hidden="true">
-    <span class="orb orb-p1"></span>
-    <span class="orb orb-p2"></span>
+<!-- ===================== PROCESS ===================== -->
+<section class="process" id="process">
+  <div class="section-head">
+    <h2 class="section-title">How it<br />works</h2>
+    <span class="mono">(03) Process / ~7 days</span>
   </div>
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow" style="color:#9DB4E8" data-reveal>Pricing</p>
-      <h2 class="section-title" style="color:#fff" data-reveal data-reveal-delay="1">Simple, honest packages</h2>
-      <p class="pricing-sub" data-reveal data-reveal-delay="2">Every site is custom-built. Pick a starting point and we'll dial in the exact price together.</p>
+  <ol class="steps">
+    <li class="step">
+      <span class="step-when">01 — Day 1</span>
+      <h3>Talk</h3>
+      <p>A free call or coffee. You tell me about your business, I ask the right questions. You get a quote the same day.</p>
+    </li>
+    <li class="step">
+      <span class="step-when">02 — Days 2–3</span>
+      <h3>Design</h3>
+      <p>I design your homepage first so you can see the direction early, then we refine it together.</p>
+    </li>
+    <li class="step">
+      <span class="step-when">03 — Days 4–6</span>
+      <h3>Build</h3>
+      <p>Every page coded by hand: fast, mobile-first, and set up so Google can find you.</p>
+    </li>
+    <li class="step">
+      <span class="step-when">04 — Day 7</span>
+      <h3>Launch</h3>
+      <p>Your site goes live on your own domain, and I'm a text away when you need a change.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ===================== PERSONAL ===================== -->
+<section class="personal">
+  <div class="personal-mark">
+    <img src="assets/cwd-logo-white.png" alt="Clymer Web Design logo" width="998" height="420" loading="lazy" />
+    <span class="mono">Wilmington, NC</span>
+  </div>
+  <div class="personal-copy">
+    <span class="mono">(04) Who you're working with</span>
+    <h2>A local business owner, building for local business owners.</h2>
+    <p>Besides CWD, I co-run G&amp;H Detailing, a mobile car detailing business here in Wilmington. So I know what you actually need from a website: people finding you, trusting you, and getting in touch. Everything else is decoration.</p>
+    <p>When you hire me, you talk to me. Same person on the first call, the last revision, and every update after.</p>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact">
+  <span class="mono">(05) Contact / Free quote, no commitment</span>
+  <a class="contact-big" href="mailto:clymerwebdesign@gmail.com">Let's talk<span class="accent">.</span></a>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <span class="mono dim">Email</span>
+      <a href="mailto:clymerwebdesign@gmail.com">clymerwebdesign@gmail.com</a>
     </div>
-
-    <div class="price-grid">
-      <div class="price-card glass-dark" data-reveal data-tilt>
-        <p class="price-tier">Starter</p>
-        <p class="price-desc">A sharp one-pager or small site to get you found online.</p>
-        <p class="price-amt"><span class="cur">$</span>250<span class="to">+</span></p>
-        <p class="price-unit">up to 3 pages · custom domain included</p>
-        <a href="quote.html" class="btn btn-ghost-light price-btn">Get a quote</a>
-      </div>
-
-      <div class="price-card glass-dark featured" data-reveal data-reveal-delay="1" data-tilt>
-        <span class="price-flag">Most popular</span>
-        <p class="price-tier">Standard</p>
-        <p class="price-desc">Room to grow — services, gallery, contact, the works.</p>
-        <p class="price-amt"><span class="cur">$</span>350<span class="to">+</span></p>
-        <p class="price-unit">4–6 pages · custom domain included</p>
-        <a href="quote.html" class="btn btn-white price-btn">Get a quote</a>
-      </div>
-
-      <div class="price-card glass-dark" data-reveal data-reveal-delay="2" data-tilt>
-        <p class="price-tier">Pro</p>
-        <p class="price-desc">A full presence for an established local business.</p>
-        <p class="price-amt"><span class="cur">$</span>600<span class="to">+</span></p>
-        <p class="price-unit">7+ pages · custom domain included</p>
-        <a href="quote.html" class="btn btn-ghost-light price-btn">Get a quote</a>
-      </div>
+    <div class="contact-item">
+      <span class="mono dim">Instagram</span>
+      <a href="https://www.instagram.com/clymerwebdesign" target="_blank" rel="noopener">@clymerwebdesign</a>
+    </div>
+    <div class="contact-item">
+      <span class="mono dim">Quote</span>
+      <a href="quote.html">Start the 2-minute form →</a>
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ===================== FOOTER ===================== -->
-<footer class="footer">
-  <div class="footer-inner">
-    <img src="assets/cwd-icon-white.png" alt="Clymer Web Design" class="footer-logo" />
-    <div class="footer-contact">
-      <span class="footer-item">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        Wilmington, NC
-      </span>
-      <span class="footer-dot"></span>
-      <a href="mailto:clymerwebdesign@gmail.com" class="footer-item">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
-        clymerwebdesign@gmail.com
-      </a>
-      <span class="footer-dot"></span>
-      <a href="https://www.instagram.com/clymerwebdesign?igsh=ZjJjZ2h2NmtlMG9u&utm_source=qr" target="_blank" rel="noopener" class="footer-item">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        Instagram
-      </a>
-    </div>
-  </div>
-  <p class="footer-copy">© 2026 Clymer Web Design · Wilmington, NC</p>
+<footer class="site-footer">
+  <span>© 2026 Clymer Web Design</span>
+  <span>Wilmington, North Carolina</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<script src="nav.js"></script>
+</div>
+<script src="site.js"></script>
 <script src="landing.js"></script>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-<script type="text/babel" src="tweaks-app.jsx"></script>
 </body>
 </html>
